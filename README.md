@@ -1,0 +1,37 @@
+# AI Engineering Workflows
+
+开放的 AI 工程协作方法、可复用模板与教学示例。目标是提高真实任务的完成质量与可重复性，而不是增加 Agent 数量、提示词长度或消耗额度。
+
+当前状态：v0.3。欢迎以可验证、可审查的方式改进流程。示例均为通用说明，不包含个人数据、私有项目内容、账号凭证、受限资料或客户资料。外部项目仅作参考；未添加第三方代码、自动执行的 hooks 或依赖。
+
+## 快速开始
+
+1. 明确目标，并选合适的任务等级。
+2. 查当前事实与必要上下文，不机械重放历史。
+3. 按 [执行规范](docs/workflow.md) 选择最小的实现。
+4. 使用[任务规格](templates/task-spec.md)或[独立任务](templates/task-ticket.md)模板。
+5. 执行[独立 QA 质量关卡](docs/quality-gate.md)，功能与体验分别验收；用[验收清单](templates/verification.md)记录真实结果，交接用[最小交接](templates/handoff.md)。
+6. 多 AI 或多人参与时，按[协作与镜像流程](docs/collaboration-mirror.md)分工、同步和审查；使用[镜像交接记录](templates/mirror-handoff.md)。
+7. 对长期有效的方法做[复盘](templates/retro.md)，以证据决定是否更新规范。
+
+## 内容
+
+- [通用工程规范与上下文管理](docs/workflow.md)
+- [设计和交互验收](docs/ui-review.md)
+- [独立 QA 质量关卡](docs/quality-gate.md)
+- [多 AI / 多人协作与镜像流程](docs/collaboration-mirror.md)
+- [游戏设计流程 · 持续吸引力与自主选择](docs/game-design.md)
+- [开源参考清单](docs/references.md)
+- [任务规格模板](templates/task-spec.md)
+- [独立任务模板](templates/task-ticket.md)
+- [验收清单](templates/verification.md)
+- [最小交接模板](templates/handoff.md)
+- [镜像交接模板](templates/mirror-handoff.md)
+- [复盘模板](templates/retro.md)
+- [示例：小范围知识条目修正](cases/knowledge-point-pilot.md)
+
+维护原则：每项有用的实践必须可验证、可测量、可回退。本仓库只保存通用工作方法和示例；任何从私有项目导入的材料均须独立审核，不携带私人历史。
+
+## 贡献与使用
+
+参阅 [贡献规范](CONTRIBUTING.md)。本仓库目前没有选定开源许可证；可公开访问不等于获得复制、修改或再分发的授权。许可证明确前，请勿假定额外权利。
