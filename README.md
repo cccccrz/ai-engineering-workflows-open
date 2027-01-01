@@ -29,6 +29,7 @@
 - [镜像交接模板](templates/mirror-handoff.md)
 - [复盘模板](templates/retro.md)
 - [示例：小范围知识条目修正](cases/knowledge-point-pilot.md)
+- [电子工程知识图谱：多人 / 多 AI 协作与独立 QA](cases/elettronica-atlas-collaboration.md)：真实公开站点逐步迭代，展示 canonical ID 任务边界、分工隔离、质量门槛、迁移与发布回读。
 
 维护原则：每项有用的实践必须可验证、可测量、可回退。本仓库只保存通用工作方法和示例；任何从私有项目导入的材料均须独立审核，不携带私人历史。
 
