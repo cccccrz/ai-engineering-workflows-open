@@ -4,14 +4,14 @@
 
 A public collection of reusable methods, templates, and educational examples for AI-assisted engineering collaboration. The goal is to improve the quality and reproducibility of real work, not to maximize agent count, prompt length, or quota consumption.
 
-Current version: v0.4. We welcome verifiable, reviewable improvements. Examples are generalized and contain no personal data, private project materials, credentials, restricted resources, or customer data. External projects are references only; no third-party code, automatically executed hooks, or dependencies have been added.
+Current version: v0.5 (2027-01-02). We welcome verifiable, reviewable improvements. Examples are generalized and contain no personal data, private project materials, credentials, restricted resources, or customer data. External projects are references only; no third-party code, automatically executed hooks, or dependencies have been added.
 
 ## Quick start
 
 1. Define the objective and choose an appropriate task level.
 2. Check current facts and the necessary context rather than replaying old history mechanically.
 3. Choose the smallest suitable implementation using the [engineering workflow](docs/workflow.md) and [shared Skill catalog](docs/skills.en.md). Select relevant capabilities; specific tools are replaceable, required gates are not.
-4. Use the [task specification](templates/task-spec.md) or [independent task ticket](templates/task-ticket.md).
+4. Choose the [Lite or Full spec-driven route](docs/spec-driven-development.md#english-summary); reuse the [task specification](templates/task-spec.md) or [independent task ticket](templates/task-ticket.md) to link requirements, tasks and acceptance evidence.
 5. Apply the [independent QA gates](docs/quality-gate.md), checking function and usability separately. Record actual results in the [verification checklist](templates/verification.md) and hand off using the [minimal handoff template](templates/handoff.md).
 6. For multiple AI agents or human contributors, follow the [collaboration and mirror workflow](docs/collaboration-mirror.md) to divide, synchronize, and review work. Use the [mirror handoff template](templates/mirror-handoff.md).
 7. Close Git tasks using the [branch lifecycle](docs/branch-lifecycle.en.md). Record cleanup or retention reason, owner, and review condition. Branch deletion requires explicit authorization.
@@ -22,8 +22,10 @@ Current version: v0.4. We welcome verifiable, reviewable improvements. Examples 
 The detailed documents and templates below are currently primarily in Chinese.
 
 - [Engineering workflow and context management](docs/workflow.md)
+- [Spec-driven delivery and convergence (English summary)](docs/spec-driven-development.md#english-summary)
 - [Design and interaction review](docs/ui-review.md)
 - [Independent QA gates](docs/quality-gate.md)
+- [Lean / Fast / Robust verification loop](docs/verification-loop.md)
 - [Multi-agent and multi-person collaboration and mirrors](docs/collaboration-mirror.md)
 - [Git branch lifecycle and safe closeout](docs/branch-lifecycle.en.md)
 - [Agent Skills: shared capability catalog and selection matrix](docs/skills.en.md)
