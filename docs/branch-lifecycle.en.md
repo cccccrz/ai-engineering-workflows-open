@@ -10,6 +10,14 @@ Assign one implementation owner to each task and use a separate writable branch/
 
 Follow the task states in the [collaboration workflow](collaboration-mirror.md#7-状态). Track branch disposition separately: ACTIVE, RETAIN, CLEANUP-CANDIDATE, ARCHIVED (verified recoverable archive), REMOVED (confirmed removed). Branch names or age do not establish status.
 
+
+## Reusable lanes and risk tiers (2027-01-02)
+
+- Small, single-owner, low-risk, verifiable and recoverable repositories may use direct pushes to the authoritative branch with proportional tests and delivery evidence. Large or continuously maintained collaborative projects use a small set of stable lanes: `main`, the actual publication ref (e.g. `publish`), and on-demand `dev/<domain>` branches. Push development to the appropriate lane; large-project main receives PR merges after independent QA, not direct writes or production-only changes treated as Git merges.
+- One integration owner and at most one open PR per lane; contributors prepare independent scoped patches/worktrees in parallel. After merging, verify no open PR or unpublished work, and that lane HEAD is reachable from main before fast-forwarding. Prefer merge commits to preserve ancestry; do not force-push or blindly reset divergence. Temporary branches for isolated work or fixes have an owner, deadline and explicit exit conditions.
+- Where GitHub supports enforcement, protect the default, publication and domain-lane patterns (e.g. `dev/*`) using active Rulesets that forbid deletion and force pushes without blocking normal authorized updates. Verify scope and real enforcement before the maintainer explicitly authorizes native Automatically delete head branches. This applies to newly merged heads, not existing history. Check temporary heads for recovery and dependencies before merging; retain necessary branches. If protection is unsupported or unverified, use reviewed manual cleanup; do not change plans, migrate repositories or expand access. Verify actual deletion after merging.
+- For historical work delivered outside Git, preserve the original changes and actual delivery evidence, classify superseded/completed work and close the original PR appropriately. Never call it a Git merge or replay an already applied database patch. Historical cleanup remains subject to reviewed per-ref dry-runs and explicit authorization.
+
 ## Merge, release, and close
 
 - Submit a reviewable PR, or exact diff/SHA and real test evidence. Independent QA checks the candidate; re-test when its baseline or content changes. The integrator merges only after required authorization and quality gates.
@@ -24,7 +32,7 @@ Retain unmerged, unknown, inaccessible, or independently valuable work by defaul
 
 ## Cleanup requires approval
 
-Automation may only inventory and produce a read-only dry-run with repository, branch, full HEAD and reasons for retention or proposed cleanup. Maintainers check merge evidence, absence of unpreserved unique work, open PRs or dependencies, protection and deployment-source settings, and rollback requirements, and confirm recoverability. Independent QA validates the classification and evidence. Only a branch satisfying all conditions becomes CLEANUP-CANDIDATE; uncertainty or dispute means retain. Never automatically delete unique work or perform unreviewed bulk cleanup.
+For historical cleanup, automation may only inventory and produce a read-only dry-run with repository, branch, full HEAD and reasons for retention or proposed cleanup. Maintainers check merge evidence, absence of unpreserved unique work, open PRs or dependencies, protection and deployment-source settings, and rollback requirements, and confirm recoverability. Independent QA validates the classification and evidence. Only a branch satisfying all conditions becomes CLEANUP-CANDIDATE; uncertainty or dispute means retain. Never automatically delete unique work or perform unreviewed bulk cleanup.
 
 Actual deletion requires explicit authorization for the repository and specific branch/HEAD list. Re-read state immediately before execution to confirm unchanged HEAD, protection and dependencies. Stop affected actions on any change or unverifiable state. Verify removal afterward and verify authoritative, deployment and rollback references remain intact; record actor, time, and outcome. Approval to publish, archive or read is not approval to delete. Historical inventories remain read-only; do not use them to trigger retrospective deletion.
 
